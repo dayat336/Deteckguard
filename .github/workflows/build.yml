@@ -11,7 +11,7 @@ jobs:
         with: { gradle-version: '8.7' }
       - name: Build
         run: |
-          if [ -f TombolMelayang.zip ]; then unzip -o TombolMelayang.zip; fi
+          for z in *.zip; do [ -f "$z" ] && unzip -o "$z"; done
           cd "$(dirname "$(find . -name settings.gradle | head -1)")"
           gradle assembleDebug
           mkdir -p "$GITHUB_WORKSPACE/hasil"
@@ -20,4 +20,3 @@ jobs:
         with:
           name: TombolMelayang-apk
           path: hasil/app-debug.apk
-          
